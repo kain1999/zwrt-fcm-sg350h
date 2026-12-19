@@ -184,6 +184,13 @@
 };
 
 &pon_port {
+	/*
+	 * Expose GPON in the selectable PON modes (experimental): ZX279133 SoC
+	 * supports the full PON family, but the stock UX3361 10G BOSA limits
+	 * working modes to XG-PON / 10G-EPON in practice.  This lets the user
+	 * try mode=gpon (and lets zte-pond / zte-pon-mgr stop clamping it).
+	 */
+	zte,supported-pon-modes = "xgpon", "gpon", "10gepon_asym";
 	txp-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
 	/*
 	 * OEM optical_signal_rxsd_get() reads raw gpio2.1 as RX_LOS (0=signal
